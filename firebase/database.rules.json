@@ -1,0 +1,209 @@
+{
+  "rules": {
+    "current": {
+      ".read": true,
+      ".write": "auth != null",
+      ".validate": "newData.hasChildren(['lat','lon','kmTotal','date','ts'])"
+    },
+    "stages": {
+      ".read": true,
+      "$date": {
+        ".write": "auth != null",
+        ".validate": "newData.hasChildren(['lat','lon','kmTotal'])",
+        "elevGain": {
+          ".validate": "!newData.exists() || (newData.isNumber() && newData.val() >= 0)"
+        }
+      }
+    },
+    "journals": {
+      ".read": true,
+      "$date": {
+        ".write": "auth != null",
+        ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 5000)"
+      }
+    },
+    "photos": {
+      ".read": true,
+      "$date": {
+        "$id": {
+          ".write": "auth != null",
+          ".validate": "(newData.isString() && newData.val().length < 500000) || (newData.hasChildren(['url','path','ts']) && newData.child('url').isString() && newData.child('url').val().length > 0 && newData.child('url').val().length < 500 && newData.child('path').isString() && newData.child('path').val().length > 0 && newData.child('path').val().length < 200 && newData.child('ts').isNumber() && newData.child('ts').val() > 0 && newData.child('ts').val() <= (now + 60000))"
+        }
+      }
+    },
+    "videos": {
+      ".read": true,
+      "$date": {
+        "$id": {
+          ".write": "auth != null",
+          ".validate": "newData.isString() && newData.val().length < 500 && newData.val().matches(/^https:\\/\\/firebasestorage\\.googleapis\\.com\\/.*$/)"
+        }
+      }
+    },
+    "comments": {
+      ".read": true,
+      "$date": {
+        ".validate": "root.child('stages').child($date).exists()",
+        "$id": {
+          ".write": "!data.exists() || auth != null",
+          ".validate": "newData.hasChildren(['text', 'name', 'ts'])",
+          "text": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 500"
+          },
+          "name": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 30"
+          },
+          "ts": {
+            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= (now + 60000)"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "bravos": {
+      ".read": true,
+      "$date": {
+        ".validate": "root.child('stages').child($date).exists()",
+        "$visitorId": {
+          ".write": "!data.exists() || auth != null",
+          ".validate": "newData.val() === true"
+        }
+      }
+    },
+    "tracks": {
+      ".read": true,
+      "$date": {
+        ".write": "auth != null",
+        ".validate": "!newData.exists() || newData.hasChildren(['coords','kmDay','ts'])",
+        "elevGain": {
+          ".validate": "!newData.exists() || (newData.isNumber() && newData.val() >= 0)"
+        }
+      }
+    },
+    "visitorAuth": {
+      ".read": true,
+      ".write": "auth != null",
+      ".validate": "newData.hasChildren(['passwordHash','updatedAt'])",
+      "passwordHash": {
+        ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{64}$/)"
+      },
+      "updatedAt": {
+        ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= (now + 5000)"
+      },
+      "$other": {
+        ".validate": false
+      }
+    },
+    "commentLikes": {
+      ".read": true,
+      "$date": {
+        "$id": {
+          ".write": "auth != null",
+          ".validate": "!newData.exists() || newData.val() === true"
+        }
+      }
+    },
+    "visitorProfiles": {
+      ".read": "auth != null",
+      "$visitorId": {
+        ".write": "!data.exists() || auth != null",
+        ".validate": "newData.hasChildren(['name','ts'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 30"
+        },
+        "ts": {
+          ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= (now + 60000)"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "commentReplies": {
+      ".read": true,
+      "$date": {
+        ".validate": "root.child('stages').child($date).exists()",
+        "$id": {
+          ".write": "auth != null",
+          ".validate": "!newData.exists() || (newData.hasChildren(['text','ts']) && newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 500 && newData.child('ts').isNumber() && newData.child('ts').val() > 0 && newData.child('ts').val() <= (now + 60000) && (!newData.child('authorName').exists() || (newData.child('authorName').isString() && newData.child('authorName').val().length > 0 && newData.child('authorName').val().length <= 30)))",
+          "text": {
+            ".write": "auth != null",
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 500"
+          },
+          "ts": {
+            ".write": "auth != null",
+            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= (now + 60000)"
+          },
+          "authorName": {
+            ".write": "auth != null",
+            ".validate": "!newData.exists() || (newData.isString() && newData.val().length > 0 && newData.val().length <= 30)"
+          },
+          "likes": {
+            "$visitorId": {
+              ".write": "auth != null || (!data.exists() && newData.val() === true) || (data.exists() && !newData.exists())",
+              ".validate": "newData.val() === true"
+            }
+          },
+          "replies": {
+            "$replyId": {
+              ".write": "!data.exists() || auth != null",
+              ".validate": "!newData.exists() || (newData.hasChildren(['name','text','ts']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 30 && newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 500 && newData.child('ts').isNumber() && newData.child('ts').val() > 0 && newData.child('ts').val() <= (now + 60000))"
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "activity": {
+      ".read": "auth != null",
+      "$id": {
+        ".write": "!data.exists() || auth != null",
+        ".validate": "newData.hasChildren(['type','name','ts'])",
+        "type": {
+          ".validate": "newData.isString() && (newData.val() === 'visitor_login' || newData.val() === 'admin_login' || newData.val() === 'visitor_suspicious')"
+        },
+        "name": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60"
+        },
+        "ts": {
+          ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= (now + 60000)"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "expenses": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "$id": {
+        ".validate": "newData.hasChildren(['amount','cat','date','ts'])",
+        "amount": {
+          ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() < 10000"
+        },
+        "cat": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 50"
+        },
+        "date": {
+          ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+        },
+        "ts": {
+          ".validate": "newData.isNumber() && newData.val() > 0"
+        },
+        "desc": {
+          ".validate": "newData.isString() && newData.val().length <= 100"
+        },
+        "paidBy": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 30"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

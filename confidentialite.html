@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<title>Confidentialité et mentions légales, Petit développement</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="legal-page">
+
+<main>
+  <a class="logo" href="./">petit développement</a>
+  <h1>Confidentialité et mentions légales</h1>
+  <nav aria-label="Aller à l'application">
+    <a class="link" href="./">Retour à l'application</a>
+    <a class="link" href="./#demo">Voir un exemple</a>
+  </nav>
+
+  <section aria-labelledby="editeur">
+    <h2 id="editeur">Éditeur et responsable du traitement</h2>
+    <p>Ce site est un logiciel libre, personnel et non commercial, édité par
+      <strong>Tom Cavaliere</strong>, qui est aussi directeur de la publication et
+      responsable du traitement des données personnelles.</p>
+    <p>Contact : <a href="mailto:tomcavaliere66@gmail.com">tomcavaliere66@gmail.com</a></p>
+    <p>Hébergement : GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street,
+      San Francisco, CA 94107, États-Unis.</p>
+  </section>
+
+  <section aria-labelledby="versions">
+    <h2 id="versions">Vos voyages restent chez vous</h2>
+    <ul>
+      <li><strong>Vos voyages</strong> (import d'un fichier GPX) : l'itinéraire, le carnet,
+        les photos et les dépenses restent dans votre navigateur, sur votre appareil. Rien
+        n'est envoyé à l'éditeur, qui n'y a pas accès. Il n'existe pas de copie ailleurs :
+        effacer les données du site efface vos voyages.</li>
+      <li><strong>L'exemple</strong> ne contient que des données fictives. Vos
+        modifications disparaissent au rechargement de la page.</li>
+    </ul>
+    <p>Le logiciel permet aussi à qui l'installe d'ouvrir un carnet partagé sur son propre
+      serveur. Cette option n'est pas activée sur ce site ; la personne qui l'active en est
+      responsable.</p>
+  </section>
+
+  <section aria-labelledby="stockage">
+    <h2 id="stockage">Stockage sur votre appareil</h2>
+    <p>Le site n'utilise <strong>aucun cookie</strong>, aucune mesure d'audience et
+      aucune publicité. Il enregistre dans votre navigateur uniquement ce qui est
+      nécessaire à son fonctionnement :</p>
+    <ul>
+      <li>base <code>petit-developpement</code> (IndexedDB) : les voyages que vous importez, avec leurs
+        photos et vidéos, jusqu'à ce que vous les supprimiez ;</li>
+      <li><code>bt-open</code> : le voyage à rouvrir au prochain passage ;</li>
+      <li><code>ev1-demo</code> : mémorise que vous consultez l'exemple ;</li>
+      <li><code>ev1-*-last-*</code> : délai anti-spam entre deux commentaires (exemple) ;</li>
+    </ul>
+    <p>Les fichiers de l'application sont aussi gardés en cache (service worker) pour
+      fonctionner hors ligne. Ces traceurs sont strictement nécessaires au service et
+      exemptés de consentement (délibération CNIL n° 2020-091). Vous pouvez les
+      effacer à tout moment depuis les réglages de votre navigateur.</p>
+  </section>
+
+  <section aria-labelledby="destinataires">
+    <h2 id="destinataires">Destinataires et transferts</h2>
+    <p>Les données ne sont ni vendues ni partagées à des fins commerciales. Les
+      prestataires techniques suivants y ont accès pour faire fonctionner le site :</p>
+    <ul>
+      <li><strong>GitHub</strong> : hébergement du site. Votre adresse IP figure dans ses
+        journaux techniques. GitHub, Inc. (États-Unis) adhère au Data Privacy
+        Framework.</li>
+      <li><strong>OpenStreetMap</strong> : fonds de carte. Votre navigateur télécharge les
+        tuiles depuis les serveurs de la fondation OpenStreetMap (Royaume-Uni, pays
+        couvert par une décision d'adéquation de la Commission européenne), qui reçoivent
+        votre adresse IP.</li>
+      <li>Seulement quand vous le demandez, et avec votre adresse IP :
+        <strong>Overpass API</strong> (villes traversées, points d'eau) et
+        <strong>OpenCampingMap</strong> (campings) reçoivent la zone de la carte ou de
+        l'itinéraire à explorer ; <strong>Open-Meteo</strong> (météo) reçoit les
+        coordonnées des prochaines étapes. Ces services sont hébergés dans l'Union
+        européenne.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="droits">
+    <h2 id="droits">Vos droits</h2>
+    <p>Vous pouvez demander l'accès à vos données, leur rectification, leur effacement
+      (par exemple la suppression d'un commentaire), leur portabilité ou la limitation
+      de leur traitement, vous opposer à un traitement et retirer votre consentement à
+      tout moment. Écrivez à
+      <a href="mailto:tomcavaliere66@gmail.com">tomcavaliere66@gmail.com</a> : une
+      réponse vous sera apportée dans un délai d'un mois.</p>
+    <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une
+      réclamation à la CNIL (3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07,
+      <a href="https://www.cnil.fr">www.cnil.fr</a>).</p>
+  </section>
+
+  <p class="muted">Dernière mise à jour : 22 décembre 2026</p>
+</main>
+
+</body>
+</html>

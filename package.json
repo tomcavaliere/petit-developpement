@@ -1,0 +1,21 @@
+{
+  "name": "petit-developpement",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "lint": "eslint js/ tests/ scripts/serve.mjs playwright.config.js",
+    "security:test": "node tests/static/security-check.js",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.63.0",
+    "eslint": "^9.39.4",
+    "globals": "^15.15.0",
+    "vitest": "^4.1.4"
+  }
+}

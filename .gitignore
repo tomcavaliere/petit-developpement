@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+coverage/
+.vitest-cache/
+.worktrees/
+test-results/
+playwright-report/
+# Clé admin Firebase (scripts/migrate-photos.js) : ne jamais commiter
+serviceAccountKey*.json
+# Notes locales non publiées
+*.local.md
+# Captures de relecture du design
+.impeccable/review/

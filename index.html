@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://*.firebaseio.com https://*.googleapis.com https://*.firebasedatabase.app https://*.europe-west1.firebasedatabase.app https://*.tile.openstreetmap.org https://api.open-meteo.com https://overpass-api.de https://opencampingmap.org; connect-src 'self' https://*.firebaseio.com https://*.googleapis.com https://*.firebasedatabase.app https://*.europe-west1.firebasedatabase.app wss://*.firebasedatabase.app wss://*.europe-west1.firebasedatabase.app https://www.gstatic.com https://*.tile.openstreetmap.org https://api.open-meteo.com https://overpass-api.de https://opencampingmap.org; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.gstatic.com https://apis.google.com https://*.firebasedatabase.app https://*.firebaseio.com; frame-src https://*.firebaseapp.com; media-src 'self' blob: https://*.googleapis.com; object-src 'none'; base-uri 'self';">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Importe une trace GPX, découpe-la en journées, choisis tes nuits et tiens ton carnet de route. Libre, sans compte, dans ton navigateur.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Petit dév.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Petit développement : ta trace GPX, découpée en journées</title>
+<!-- Mode choisi au parse (sans defer) : la CSP interdit les scripts inline -->
+<script src="js/core/demo-core.js"></script>
+<script src="js/app/mode.js"></script>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/styles.css">
+<!-- Leaflet 1.9.4 auto-hébergé (vendor/leaflet, hash identique à la release officielle) -->
+<script defer src="vendor/leaflet/leaflet.js"></script>
+<!-- Scripts différés : ils s'exécutent dans l'ordre du document, ne pas le changer.
+     core/ : logique pure testée · data/ : données statiques · app/ : état et UI communs
+     services/ : I/O · demo/ : voyage d'exemple · features/ : fonctionnalités · app/init.js en dernier.
+     Les itinéraires (demo-route, home-route) sont chargés par init.js selon le mode. -->
+<script defer src="js/core/gps-core.js"></script>
+<script defer src="js/core/utils.js"></script>
+<script defer src="js/core/offline-core.js"></script>
+<script defer src="js/core/weather-core.js"></script>
+<script defer src="js/core/campings-core.js"></script>
+<script defer src="js/core/events-core.js"></script>
+<script defer src="js/core/journal-core.js"></script>
+<script defer src="js/core/stages-core.js"></script>
+<script defer src="js/core/visitor-auth-core.js"></script>
+<script defer src="js/core/activity-core.js"></script>
+<script defer src="js/core/comments-core.js"></script>
+<script defer src="js/core/gpx-core.js"></script>
+<script defer src="js/core/zip-core.js"></script>
+<script defer src="js/core/plan-core.js"></script>
+<script defer src="js/core/days-core.js"></script>
+<script defer src="js/data/trip-config.js"></script>
+<script type="module" src="js/services/firebase-init.js"></script>
+<script defer src="js/app/state.js"></script>
+<script defer src="js/app/icons.js"></script>
+<script defer src="js/services/db.js"></script>
+<script defer src="js/services/memory-backend.js"></script>
+<script defer src="js/services/trip-store.js"></script>
+<script defer src="js/app/ui.js"></script>
+<script defer src="js/services/offline.js"></script>
+<script defer src="js/demo/demo-photos.js"></script>
+<script defer src="js/demo/demo-data.js"></script>
+<script defer src="js/demo/demo-mode.js"></script>
+<script defer src="js/features/admin.js"></script>
+<script defer src="js/features/visitor-auth.js"></script>
+<script defer src="js/features/trip.js"></script>
+<script defer src="js/features/map.js"></script>
+<script defer src="js/features/campings.js"></script>
+<script defer src="js/features/plan.js"></script>
+<script defer src="js/features/ribbon.js"></script>
+<script defer src="js/features/stages.js"></script>
+<script defer src="js/features/photos.js"></script>
+<script defer src="js/features/videos.js"></script>
+<script defer src="js/features/comments.js"></script>
+<script defer src="js/features/expenses.js"></script>
+<script defer src="js/features/activity.js"></script>
+<script defer src="js/features/weather.js"></script>
+<script defer src="js/features/journal.js"></script>
+<script defer src="js/features/settings.js"></script>
+<script defer src="js/features/home.js"></script>
+<script defer src="js/app/init.js"></script>
+</head>
+<body data-tab="map">
+
+<div id="offlineBanner" role="status" hidden>Hors ligne : tes changements partiront au retour du réseau.</div>
+<div id="demoBanner" hidden>
+  <span>Voyage d'exemple, rien n'est enregistré.</span>
+  <button class="link" id="demoAdminBtn" data-action="demoToggleAdmin">Voir comme un proche</button>
+  <button class="link" data-action="exitDemoMode">Quitter</button>
+</div>
+
+<header class="head">
+  <button class="logo" data-action="goHome" aria-label="petit développement, retour à l'accueil">petit développement</button>
+  <p class="head-trip" id="headerTitle"></p>
+  <button class="sync-dot" id="syncDot" data-action="toggleSyncPopover" aria-label="État de synchronisation" hidden></button>
+  <button aria-label="Télécharger un GPX par jour" class="btn-quiet head-gpx" data-action="exportAllGpx"><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>GPX</button>
+  <button class="btn-quiet" id="adminBtn" data-action="toggleAdmin" hidden></button>
+  <div id="adminDropdown" role="menu" aria-label="Espace admin">
+    <button data-action="openProfileModal" role="menuitem"><svg class="ic" aria-hidden="true"><use href="#i-user"></use></svg>Profil</button>
+    <button data-action="logoutAdmin" role="menuitem"><svg class="ic" aria-hidden="true"><use href="#i-out"></use></svg>Déconnexion</button>
+  </div>
+  <div id="syncPopover" role="status"></div>
+</header>
+
+<nav class="tabs" aria-label="Sections du voyage">
+  <button class="tab" data-page="map" id="tabMap" data-action="switchTab" data-arg="map"><svg class="ic" aria-hidden="true"><use href="#i-map"></use></svg><span>Carte</span></button>
+  <button class="tab tab-admin-only" data-page="stages" id="tabStages" data-action="switchTab" data-arg="stages"><svg class="ic" aria-hidden="true"><use href="#i-days"></use></svg><span>Étapes</span></button>
+  <button class="tab" data-page="journal" id="tabJournal" data-action="switchTab" data-arg="journal"><svg class="ic" aria-hidden="true"><use href="#i-book"></use></svg><span>Carnet</span></button>
+  <button class="tab tab-admin-only" data-page="depenses" id="tabDepenses" data-action="switchTab" data-arg="depenses"><svg class="ic" aria-hidden="true"><use href="#i-money"></use></svg><span>Dépenses</span></button>
+  <button class="tab tab-admin-only" data-page="info" id="tabInfo" data-action="switchTab" data-arg="info"><svg class="ic" aria-hidden="true"><use href="#i-bike"></use></svg><span>Voyage</span></button>
+  <button class="tab tab-admin-only" data-page="activity" id="tabActivity" data-action="switchTab" data-arg="activity"><svg class="ic" aria-hidden="true"><use href="#i-chart"></use></svg><span>Activité</span></button>
+</nav>
+
+<!-- Zone défilante (mobile) ou panneau + carte + bande (grand écran). -->
+<main class="content" id="content" tabindex="0">
+  <section class="page" id="page-map" aria-label="Carte">
+    <div id="map"></div>
+    <p class="trip-status" id="tripStatus"><b id="mapDays"></b> <span id="mapKmD"></span> <span id="mapKmL"></span></p>
+    <button class="btn map-gpx" data-action="exportAllGpx"><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>Un GPX par jour</button>
+    <div class="map-tools" id="mapAdminBar" hidden>
+      <button class="tool" id="posBtn" data-action="updatePosition"><svg class="ic" aria-hidden="true"><use href="#i-target"></use></svg><span>Me situer</span></button>
+      <button class="tool" id="campToggle" data-action="toggleCampings" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-tent"></use></svg><span>Campings</span></button>
+      <button class="tool" id="waterToggle" data-action="toggleWater" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-drop"></use></svg><span>Eau</span></button>
+      <select id="campRange" class="tool" aria-label="Distance de recherche devant toi" data-action="onCampRangeChange" data-event="change">
+        <option value="50">sur 50 km</option>
+        <option value="100" selected>sur 100 km</option>
+        <option value="150">sur 150 km</option>
+        <option value="200">sur 200 km</option>
+        <option value="300">sur 300 km</option>
+        <option value="500">sur 500 km</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="ribbon" id="ribbon" aria-label="Itinéraire déroulé" hidden></section>
+
+  <section class="page" id="page-home" aria-labelledby="homeTitle">
+    <h1 id="homeTitle">Ta trace GPX, découpée en journées</h1>
+    <p class="lead">Choisis ton rythme, pose tes nuits, pars. Sans compte : tout reste sur ton appareil.</p>
+    <button class="btn btn-big" data-action="pickGpx"><svg class="ic" aria-hidden="true"><use href="#i-upload"></use></svg>Importer un GPX</button>
+    <p class="field-err" id="homeErr" role="alert"></p>
+    <div class="home-links">
+      <button class="link" data-action="enterDemoMode">Voir un exemple</button>
+      <button class="link" id="sharedLink" data-action="openSharedTrip" hidden>Suivre un voyage</button>
+    </div>
+    <div id="homeTrips"></div>
+  </section>
+
+  <section class="page" id="page-stages" aria-label="Étapes">
+    <div id="planBox"></div>
+    <div id="stagesList"></div>
+    <div id="planMore" class="plan-more"></div>
+    <div id="weatherBox"></div>
+  </section>
+
+  <section class="page" id="page-journal" aria-label="Carnet de voyage">
+    <h1 class="page-title trip-name">Carnet</h1>
+    <div id="journalList"></div>
+  </section>
+
+  <section class="page" id="page-depenses" aria-label="Dépenses">
+    <h1 class="page-title">Dépenses</h1>
+    <div id="depSummary"></div>
+    <form class="dep-form" id="depForm">
+      <h2>Ajouter une dépense</h2>
+      <label class="f-amount">Montant en euros<input type="number" id="depAmount" min="0" step="0.01" inputmode="decimal"></label>
+      <label class="f-desc">Pour quoi<input type="text" id="depDesc"></label>
+      <label>Catégorie<select id="depCat"></select></label>
+      <label id="depPaidByField">Payé par<select id="depPaidBy"></select></label>
+      <label>Date<input type="date" id="depDate"></label>
+      <button type="button" class="btn" data-action="addExpense">Ajouter</button>
+    </form>
+    <div id="depList"></div>
+  </section>
+
+  <section class="page" id="page-info" aria-label="Voyage">
+    <h1 class="page-title">Voyage</h1>
+    <div id="settingsBox"></div>
+  </section>
+
+  <section class="page" id="page-activity" aria-label="Activité">
+    <h1 class="page-title">Activité</h1>
+    <div id="activitySummary"></div>
+    <div id="activityTimeline"></div>
+    <div id="activityUsers"></div>
+    <div id="activityList"></div>
+  </section>
+</main>
+
+<footer class="legal-strip"><a href="confidentialite.html">Confidentialité et mentions légales</a><a class="home-only" href="https://github.com/tomcavaliere/petit-developpement">Code source</a></footer>
+
+<div id="dropZone" hidden>Dépose ton GPX ici</div>
+
+<div id="uploadBanner" role="alert">
+  <span>Envoi de la vidéo, ne quitte pas la page.</span>
+  <button class="link" id="uploadBannerCancel">Annuler l'envoi</button>
+</div>
+<div id="toastContainer" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<div class="overlay" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle" data-close-on-self="closeProfileModal">
+  <div class="box">
+    <div class="box-head"><h2 id="profileModalTitle">Profil admin</h2><button class="btn-icon" data-action="closeProfileModal" aria-label="Fermer"><svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg></button></div>
+    <dl class="facts">
+      <div><dt>Compte</dt><dd id="profileEmail"></dd></div>
+      <div><dt>Session restante</dt><dd id="profileSession"></dd></div>
+      <div><dt>Étapes</dt><dd id="profileStatStages"></dd></div>
+      <div><dt>Journées publiées</dt><dd id="profileStatJournal"></dd></div>
+      <div><dt>Commentaires</dt><dd id="profileStatComments"></dd></div>
+    </dl>
+    <h3>Stockage de la base</h3>
+    <div class="quota-progress"><div class="quota-progress-fill" id="profileQuotaFill"></div></div>
+    <p class="muted" id="profileQuotaText"></p>
+    <button class="link" data-action="refreshProfileQuota">Mesurer à nouveau</button>
+    <h3>Mot de passe des proches</h3>
+    <label for="profileVisitorPwNew">Nouveau mot de passe, 6 caractères minimum</label>
+    <input type="password" id="profileVisitorPwNew" autocomplete="new-password">
+    <label for="profileVisitorPwConfirm">Encore une fois</label>
+    <input type="password" id="profileVisitorPwConfirm" autocomplete="new-password">
+    <p class="field-err" id="profileVisitorPwErr" role="alert"></p>
+    <button class="btn" id="profileVisitorPwSave" data-action="updateVisitorPassword">Changer le mot de passe</button>
+  </div>
+</div>
+
+<div class="overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMsg" data-close-on-self="confirmCancel">
+  <div class="box box-small">
+    <h2 id="confirmTitle">Confirmer</h2>
+    <p id="confirmMsg"></p>
+    <div class="box-actions">
+      <button class="btn-line" data-action="confirmCancel">Annuler</button>
+      <button class="btn btn-danger" id="confirmOk" data-action="confirmAccept">Supprimer</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="pwModal" role="dialog" aria-modal="true" aria-labelledby="pwModalTitle" data-close-on-self="closePwModal">
+  <div class="box box-small">
+    <div class="box-head"><h2 id="pwModalTitle">Connexion admin</h2><button class="btn-icon" data-action="closePwModal" aria-label="Fermer"><svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg></button></div>
+    <p class="muted">Réservé aux cyclistes de ce voyage.</p>
+    <label for="pwEmail">Email</label>
+    <input type="email" id="pwEmail" autocomplete="username">
+    <label for="pwInput">Mot de passe</label>
+    <input type="password" id="pwInput" autocomplete="current-password">
+    <p class="field-err" id="pwErr" role="alert">Email ou mot de passe incorrect.</p>
+    <button class="btn" data-action="checkPw">Se connecter</button>
+  </div>
+</div>
+
+<div class="overlay" id="visitorGate" role="dialog" aria-modal="true" aria-labelledby="visitorGateTitle">
+  <div class="box box-small">
+    <div class="box-head"><h2 id="visitorGateTitle">Carnet de voyage</h2><button class="btn-icon visitor-close-btn" data-action="closeVisitorGate" aria-label="Fermer"><svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg></button></div>
+    <p id="visitorGateText"></p>
+    <div class="visitor-field">
+      <label for="visitorNameInput">Ton prénom</label>
+      <input type="text" id="visitorNameInput" maxlength="30" autocomplete="name">
+    </div>
+    <div class="visitor-field">
+      <label for="visitorPwInput">Mot de passe</label>
+      <input type="password" id="visitorPwInput" autocomplete="current-password">
+    </div>
+    <p class="field-err" id="visitorGateErr" role="alert"></p>
+    <button class="btn" data-action="checkVisitorPw">Ouvrir le carnet</button>
+    <div class="gate-links">
+      <button class="link" data-action="goHome">Retour à l'accueil</button>
+      <button class="link" data-action="toggleAdmin">Espace admin</button>
+      <a class="link" href="confidentialite.html">Confidentialité et mentions légales</a>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="stageModal" role="dialog" aria-modal="true" aria-labelledby="stageModalTitle" data-close-on-self="closeModal">
+  <div class="box box-small" id="modalBody"></div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse photo et vidéo" data-close-on-self="closeLightbox">
+  <img id="lightboxImg" src="data:," alt="">
+  <video id="lightboxVideo" controls autoplay playsinline></video>
+  <button class="lb-btn lb-close" data-action="closeLightbox" aria-label="Fermer"><svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg></button>
+  <button class="lb-btn lb-prev" data-action="prevMedia" aria-label="Photo précédente"><svg class="ic" aria-hidden="true"><use href="#i-left"></use></svg></button>
+  <button class="lb-btn lb-next" data-action="nextMedia" aria-label="Photo suivante"><svg class="ic" aria-hidden="true"><use href="#i-right"></use></svg></button>
+</div>
+
+</body>
+</html>
