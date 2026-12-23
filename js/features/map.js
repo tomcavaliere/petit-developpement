@@ -117,7 +117,7 @@ function renderDayLayers(){
   days.forEach(function(d){
     var lines=_dayLines(d);
     lines.forEach(function(line){
-      L.polyline(line,{color:inkHex(d),weight:_weight(),opacity:isAhead(d)?.42:1,lineCap:'butt',lineJoin:'round',pane:'days',className:'day-line'})
+      L.polyline(line,{color:inkHex(d),weight:_weight(),opacity:isAhead(d)?.22:1,lineCap:'butt',lineJoin:'round',pane:'days',className:'day-line'})
         .on('click',function(e){openDayPopup(d.date,e.latlng);}).addTo(tracksLayer);
     });
     var last=lines[lines.length-1];
