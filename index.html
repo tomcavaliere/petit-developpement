@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Petit dév.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Petit développement : ta trace GPX, découpée en journées</title>
 <!-- Mode choisi au parse (sans defer) : la CSP interdit les scripts inline -->
@@ -125,6 +125,7 @@
   <section class="ribbon" id="ribbon" aria-label="Itinéraire déroulé" hidden></section>
 
   <section class="page" id="page-home" aria-labelledby="homeTitle">
+    <img class="home-mark" src="icons/icon.svg" alt="" width="72" height="72">
     <h1 id="homeTitle">Ta trace GPX, découpée en journées</h1>
     <p class="lead">Choisis ton rythme, pose tes nuits, pars. Sans compte : tout reste sur ton appareil.</p>
     <button class="btn btn-big" data-action="pickGpx"><svg class="ic" aria-hidden="true"><use href="#i-upload"></use></svg>Importer un GPX</button>

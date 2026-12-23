@@ -142,6 +142,9 @@ Rayon unique de 6 px pour les boutons, champs et photos. Les coups de surligneur
 
 ## Components
 
+### Logo
+Le petit braquet : grand pignon derrière, petit plateau devant, chaîne en montée, en encre sur un coup de surligneur jaune. `icons/icon.svg` est la version dentée ; `icons/favicon.svg`, sans les dents, sert aux très petites tailles. Le nom s'écrit toujours en minuscules, sur le même jaune. Le symbole n'apparaît dans l'interface que sur l'accueil, à droite du titre, sans prendre de hauteur ; l'en-tête garde le nom seul.
+
 ### Bande de l'itinéraire (signature)
 Tout le parcours de gauche à droite, colorié par journée, avec le profil quand il existe, les villes, les kilomètres et une poignée jaune par nuit à venir. Les poignées se glissent, s'aimantent aux villes et répondent aux flèches (1 km) et à Page précédente ou suivante (10 km). Un nom de ville passe à côté d'une poignée, jamais dessous.
 

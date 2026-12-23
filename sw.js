@@ -1,4 +1,4 @@
-const CACHE = 'ev1-v48';
+const CACHE = 'ev1-v49';
 // Chemins RELATIFS au scope du SW : le site est servi sous /petit-developpement/
 // (GitHub Pages). Un chemin absolu ('/index.html') viserait la racine du
 // domaine → 404 → cache.addAll rejette → le SW ne s'installe jamais.
@@ -13,6 +13,7 @@ const PRECACHE = [
   './vendor/leaflet/leaflet.js',
   './manifest.json',
   './icons/icon.svg',
+  './icons/favicon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',

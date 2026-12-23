@@ -30,7 +30,7 @@ que lisent la carte, la bande, les étapes, le carnet et les dépenses.
 - **Auto-hébergés** : Leaflet 1.9.4 (`vendor/leaflet/`), police National Park (`fonts/`), icônes Phosphor (`js/app/icons.js`, `icon(nom)`). Aucun CDN hors Firebase.
 - **Backend facultatif** : Firebase RTDB, configuré dans `js/data/trip-config.js`. Lecture publique sauf `expenses`, `activity`, `visitorProfiles`. Écriture : auth uniquement partout.
 - **Deploy** : GitHub Pages → `https://tomcavaliere.github.io/petit-developpement/` (sous-chemin `/petit-developpement/`).
-- **PWA** : service worker `sw.js` (cache `ev1-v47`), `manifest.json`, icônes PNG rendues depuis `icons/icon.svg`.
+- **PWA** : service worker `sw.js` (cache `ev1-v49`), `manifest.json`, icônes PNG rendues depuis `icons/icon.svg`. `icons/favicon.svg` (sans les dents) sert à l'onglet du navigateur.
 - **Tests** : Vitest (`npm test`, Node pur) et Playwright + axe-core (`npm run test:e2e`).
 - **Lint/CI** : ESLint 9 flat config + GitHub Actions (`.github/workflows/ci.yml`) : job `test` et job `e2e` sur chaque push/PR.
 

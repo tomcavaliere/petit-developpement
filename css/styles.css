@@ -398,6 +398,8 @@ textarea{resize:vertical;line-height:1.5}
 [data-mode=home] #page-map{display:block;flex:1 0 220px}
 #page-home{padding-top:22px;padding-bottom:18px}
 [data-mode=home] #page-home{display:block}
+.home-mark{float:right;margin:0 -2px 0 8px}
+@media (max-width:359px){.home-mark{width:56px;height:56px}}
 #page-home h1{font-size:clamp(33px,9.2vw,38px);line-height:1.06}
 .lead{font-size:18px;color:var(--ink2);margin:12px 0 18px;max-width:44ch}
 #page-home .btn-big{width:100%}
@@ -496,6 +498,7 @@ textarea{resize:vertical;line-height:1.5}
   .j-title{font-size:29px}
   #toastContainer{left:auto;right:18px;bottom:200px;justify-items:end}
   #page-home{align-self:center}
+  .home-mark{width:112px;height:112px}
   #page-home h1{font-size:46px}
   #page-home .btn-big{width:auto}
   .overlay{padding:32px}
