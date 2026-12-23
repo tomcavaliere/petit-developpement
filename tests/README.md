@@ -28,7 +28,7 @@ vit dans un module pur de `js/core/` à **double export** :
 Les modules DOM/I/O n'y délèguent que par des wrappers d'une ligne
 (`function escAttr(s){ return Utils.escAttr(s); }`) : aucune copie de logique.
 
-## Fichiers Vitest (399 tests)
+## Fichiers Vitest (403 tests)
 
 | Fichier | Tests | Couvre |
 |---|---|---|
@@ -36,7 +36,7 @@ Les modules DOM/I/O n'y délèguent que par des wrappers d'une ligne
 | `unit/gps-core.test.js` | 38 | snap au tracé, points devant, bbox, distance POI, parsing GPX, recalcul des km |
 | `unit/plan-core.test.js` | 28 | itinéraire avec ou sans altitude, découpage, nuits, villes, bande |
 | `unit/demo-core.test.js` | 24 | arbre en mémoire, snapshots, choix du mode |
-| `unit/journal-core.test.js` | 18 | bravos, libellés, fusion brouillons / temps réel |
+| `unit/journal-core.test.js` | 22 | bravos, libellés, fusion brouillons / temps réel |
 | `unit/stages-core.test.js` | 18 | libellés, totaux, date d'une journée, paths Storage, compteur de jours |
 | `unit/activity-core.test.js` | 15 | normalisation, filtre des cyclistes, séries 7 jours, classement |
 | `unit/visitor-auth-core.test.js` | 14 | hash, config, changement de mot de passe |
@@ -57,7 +57,7 @@ Les tests de dates construisent leurs horloges en heure **locale**
 (vérifié avec `TZ` = America/Los_Angeles, UTC, Europe/Paris, Pacific/Auckland,
 Pacific/Kiritimati).
 
-## E2E (29 tests)
+## E2E (33 tests)
 
 `playwright.config.js` démarre `scripts/serve.mjs`, qui sert le dépôt sous
 `/petit-developpement/` comme GitHub Pages : le service worker tourne avec les chemins de prod.
@@ -67,7 +67,7 @@ Aucun service réel n'est contacté : tuiles, météo, Overpass et Firebase sont
   boutons, au clavier et à la souris, export ZIP, long voyage sans plan, persistance, fichier
   illisible, aucune requête vers Firebase.
 - `e2e/demo.e2e.js` : voyage d'exemple, vue des proches, commentaire, bravo, publication,
-  activité, rendu archivé, service worker et rechargement **hors ligne**.
+  activité, barre des journées et nouveautés, rendu archivé, service worker et rechargement **hors ligne**.
 - `e2e/shared.e2e.js` : carnet partagé avec une base en mémoire servie à la place de Firebase,
   côté proche (lecture seule, brouillons invisibles), côté auteur, et carnet non configuré.
 - `e2e/a11y.e2e.js` : audit axe WCAG 2 A/AA de toutes les vues, des fenêtres et de

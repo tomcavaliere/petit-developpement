@@ -103,7 +103,8 @@ Dépose ton fichier sous le nom `data/route.gpx`.
 
 1. Complète [`confidentialite.html`](../confidentialite.html) : tu deviens l'éditeur du site et
    le responsable des données. Indique ton nom, ton contact, et décris le carnet (noms et
-   commentaires des proches, journal des connexions, hébergement Google Firebase).
+   commentaires des proches, journal des connexions, hébergement Google Firebase, journées déjà
+   lues mémorisées sur l'appareil de chaque proche).
 2. Pousse ton fork sur GitHub, puis **Settings → Pages → Deploy from a branch** (`main`, `/`).
 3. Dans **Authentication → Settings → Authorized domains**, ajoute `ton-pseudo.github.io`.
 

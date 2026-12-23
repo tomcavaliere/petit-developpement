@@ -225,3 +225,74 @@ test.describe('PWA', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Confidentialité et mentions légales' })).toBeVisible();
   });
 });
+
+test.describe('journal day strip', () => {
+  test.use({ serviceWorkers: 'block' });
+
+  test.beforeEach(async ({ page }) => {
+    await stubThirdParties(page);
+    await page.goto(DEMO_URL);
+  });
+
+  test('jumps to an older day that was not rendered yet, and steps from there', async ({ page }) => {
+    await openJournal(page);
+    const strip = page.locator('#dayStrip');
+    const latest = strip.locator('.ds-day:not(.ahead)').last();
+    await expect(latest).toHaveAttribute('aria-current', 'true');
+    await expect(latest).toBeInViewport({ ratio: 1 });
+    const first = strip.locator('.ds-day').first();
+    await expect(first).toHaveText('1');
+    await first.click();
+    await expect(first).toHaveAttribute('aria-current', 'true');
+    await expect(page.locator('#journalList .journal-entry').last().locator('.j-title')).toBeInViewport();
+    await expect(strip).toBeInViewport();
+
+    await strip.getByRole('button', { name: 'Journée suivante' }).click();
+    await expect(strip.locator('.ds-day').nth(1)).toHaveAttribute('aria-current', 'true');
+    await expect(page.locator('#journalList .journal-entry').nth(-2).locator('.j-title')).toBeInViewport();
+  });
+
+  test('shows the days still to ride, faded and out of reach', async ({ page }) => {
+    await openJournal(page);
+    const strip = page.locator('#dayStrip');
+    await expect(strip.locator('.ds-day')).toHaveCount(10);
+    const ahead = strip.locator('.ds-day.ahead').first();
+    await expect(ahead).toHaveAccessibleName(/à venir$/);
+    await ahead.click({ force: true });
+    await expect(page.locator('.toast')).toContainText('pas encore roulé');
+    await expect(ahead).not.toHaveAttribute('aria-current', 'true');
+  });
+
+  test('opens the day from the bottom profile on a wide screen', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await openJournal(page);
+    const segments = page.locator('#ribbon .rb-day');
+    // Dans le bas du segment : le centre de sa boîte peut tomber au-dessus du relief.
+    const clickSegment = async (segment) => {
+      const box = await segment.boundingBox();
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height - 8);
+    };
+    await clickSegment(segments.first());
+    await expect(page.locator('#dayStrip .ds-day').first()).toHaveAttribute('aria-current', 'true');
+    await expect(page.locator('#journalList .journal-entry').last().locator('.j-title')).toBeInViewport();
+    await clickSegment(segments.last());
+    await expect(page.locator('.toast')).toContainText('pas encore roulé');
+  });
+
+  test('flags unread days for a reader, not for the author', async ({ page }) => {
+    await openJournal(page);
+    await expect(page.locator('.j-new')).toHaveCount(0);
+
+    await page.locator('#demoAdminBtn').click();
+    await openJournal(page);
+    await expect(page.locator('#journalList .j-new')).toHaveCount(2);
+    const unread = page.locator('#dayStrip .ds-day.unseen');
+    // La journée en tête de page est lue au bout de deux secondes, l'autre attend.
+    await expect(unread).toHaveCount(1, { timeout: 8000 });
+    await expect(page.locator('#journalList .j-new')).toHaveCount(2);
+
+    await unread.click();
+    await expect(unread).toHaveCount(0, { timeout: 8000 });
+    expect(await page.evaluate(() => localStorage.getItem('ev1-journal-seen'))).toBeNull();
+  });
+});

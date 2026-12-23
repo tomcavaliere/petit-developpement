@@ -92,3 +92,32 @@ describe('mergeRemoteWithDrafts', () => {
     expect(remote).toEqual({ d: 'distant' });
   });
 });
+
+describe('journées vues', () => {
+  const { unseenDates, addSeen, currentDay } = JournalCore;
+
+  it('première visite : rien n’est nouveau', () => {
+    expect(unseenDates(['2026-05-01'], null)).toEqual([]);
+  });
+
+  it('ne garde que les journées jamais vues', () => {
+    expect(unseenDates(['2026-05-03', '2026-05-02'], ['2026-05-02'])).toEqual(['2026-05-03']);
+    expect(unseenDates(['2026-05-03'], [])).toEqual(['2026-05-03']);
+  });
+
+  it('ajoute une date vue sans doublon ni mutation', () => {
+    const seen = ['a'];
+    expect(addSeen(seen, 'b')).toEqual(['a', 'b']);
+    expect(addSeen(seen, 'a')).toBe(seen);
+    expect(seen).toEqual(['a']);
+  });
+
+  it('désigne la dernière entrée arrivée sous la barre', () => {
+    const entries = [{ date: 'c', top: -400 }, { date: 'b', top: 80 }, { date: 'a', top: 600 }];
+    expect(currentDay(entries, 100, false)).toBe('b');
+    expect(currentDay([{ date: 'c', top: 300 }], 100, false)).toBe('c');
+    expect(currentDay(entries, 100, true)).toBe('a');
+    expect(currentDay([], 100, false)).toBe('');
+  });
+});
+

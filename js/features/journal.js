@@ -558,7 +558,7 @@ function syncPublishState(entry,pub){
 function _entryHtml(date,d){
   var ed=escAttr(date),txt=journals[date]||'',when=JournalCore.formatJournalDateLabel(date);
   var titled=(stages[date]&&stages[date].note)||DaysCore.routeLabel(d);
-  var html='<h2 class="j-title"><span>'+escHtml(titled||when)+'</span></h2>'+
+  var html='<h2 class="j-title"><span>'+escHtml(titled||when)+'</span>'+(isNewDay(date)?' <b class="j-new">Nouveau</b>':'')+'</h2>'+
     '<p class="j-meta">Jour '+d.n+(titled?', '+when:'')+'<br><span>'+kmLabel(d.km)+(d.up?', '+PlanCore.formatInt(d.up)+'\u00a0m de montée':'')+
     (d.top!==null&&route.up?', point haut à '+PlanCore.formatInt(d.top)+'\u00a0m':'')+'</span></p>'+_profileHtml(d);
   if(isAdmin)html+='<textarea class="j-ta" id="story-'+ed+'" placeholder="Raconte ta journée" aria-label="'+escAttr('Récit du '+when)+'" maxlength="'+Utils.LIMITS.JOURNAL_TEXT+'" data-action="onJournalInput" data-event="input" data-arg="'+ed+'">'+escHtml(txt)+'</textarea>';
@@ -592,6 +592,8 @@ function renderJournal(){
   c.innerHTML='';
   var dates=filterVisibleJournalDates(stages,isAdmin);
   var visibleDates=dates.slice(0,journalVisibleCount);
+  prepareSeenDays(dates);
+  renderDayStrip(dates);
   if(!visibleDates.length){
     c.innerHTML='<div class="empty"><p>'+(isAdmin
       ?'Ton carnet s\'ouvre avec ta première journée roulée. Le soir, surligne-la dans les étapes, puis raconte-la ici.'
@@ -625,4 +627,6 @@ function renderJournal(){
   }
   restoreTextareaDrafts(c,savedDrafts);
   observeJournalEntries();
+  observeSeenDays();
+  syncDayStrip();
 }

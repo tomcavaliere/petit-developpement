@@ -34,7 +34,37 @@
     });
     return merged;
   }
+  /**
+   * @param {string[]} dates
+   * @param {string[]|null} seen journées déjà vues ; null (première visite) → rien de neuf
+   * @returns {string[]} les dates jamais vues
+   */
+  function unseenDates(dates,seen){
+    if(!Array.isArray(seen))return [];
+    return dates.filter(function(d){return seen.indexOf(d)===-1;});
+  }
+  /** @returns {string[]} la liste avec la date, sans doublon (nouvel objet si ajout). */
+  function addSeen(seen,date){
+    return seen.indexOf(date)===-1?seen.concat(date):seen;
+  }
+  /**
+   * Journée en cours de lecture.
+   * @param {{date:string,top:number}[]} entries dans l'ordre de la page
+   * @param {number} line hauteur sous laquelle une entrée n'est pas encore atteinte
+   * @param {boolean} atBottom fin de page : la dernière entrée ne montera pas plus haut
+   * @returns {string}
+   */
+  function currentDay(entries,line,atBottom){
+    if(!entries.length)return '';
+    if(atBottom)return entries[entries.length-1].date;
+    var date=entries[0].date;
+    entries.forEach(function(e){if(e.top<=line)date=e.date;});
+    return date;
+  }
   var api={
+    unseenDates:unseenDates,
+    addSeen:addSeen,
+    currentDay:currentDay,
     countBravos:countBravos,
     hasVoted:hasVoted,
     buildKmInfoLabel:buildKmInfoLabel,

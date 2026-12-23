@@ -16,6 +16,8 @@ var ACTIONS={
   enterDemoMode:function(){enterDemoMode();},
   exitDemoMode:function(){exitDemoMode();},
   demoToggleAdmin:function(){demoToggleAdmin();},
+  goJournalDay:function(date){goJournalDay(date);},
+  stepJournalDay:function(step){stepJournalDay(step);},
   toggleSyncPopover:function(){toggleSyncPopover();},
   toggleAdmin:function(){toggleAdmin();},
   openProfileModal:function(){openProfileModal();},
@@ -57,7 +59,11 @@ var ACTIONS={
   removeSavedTrip:function(a){removeSavedTrip(a);},
   exportAllGpx:function(){exportAllGpx();},
   exportDayGpx:function(a){exportDayGpx(a);},
-  selectDay:function(a){selectDay(a);},
+  selectDay:function(a){
+    // Carnet ouvert (la bande reste visible sur grand écran) : on va à la page du jour.
+    if(activeTab()==='journal'){selectDay(a,{keep:true});goJournalDay(a);return;}
+    selectDay(a);
+  },
   navigateToStage:function(a){navigateToStage(a);},
   uploadManualGpx:function(){uploadManualGpx();},
   setPlanStart:function(a,b,c,el){setPlanStart(el.value);},

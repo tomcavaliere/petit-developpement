@@ -202,14 +202,7 @@ function navigateToJournalEntry(date){
   if(map)map.closePopup();
   switchTab('journal');
   // Laisse le rendu du carnet se terminer avant de défiler.
-  setTimeout(function(){
-    var entry=document.querySelector('#journalList .journal-entry[data-date="'+escAttr(date)+'"]');
-    if(!entry&&journalVisibleCount!==Number.MAX_SAFE_INTEGER){
-      showMoreJournalEntries();
-      entry=document.querySelector('#journalList .journal-entry[data-date="'+escAttr(date)+'"]');
-    }
-    if(entry)entry.scrollIntoView({behavior:'smooth',block:'start'});
-  },200);
+  setTimeout(function(){goJournalDay(date);},200);
 }
 
 function navigateToStage(date){

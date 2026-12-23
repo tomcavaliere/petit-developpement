@@ -245,6 +245,7 @@ textarea{resize:vertical;line-height:1.5}
 /* ---- Bande : l'itinéraire déroulé ---- */
 .ribbon svg{display:block;width:100%;overflow:visible}
 .ribbon text{font-family:inherit;fill:var(--ink)}
+.ribbon .rb-place{pointer-events:none}
 .rb-day{cursor:pointer;mix-blend-mode:multiply}
 .rb-flag{font-weight:800;font-size:14px;text-anchor:middle}
 .rb-place{font-weight:600;font-size:13px;text-anchor:middle}
@@ -304,7 +305,22 @@ textarea{resize:vertical;line-height:1.5}
 .block{margin-top:26px}
 
 /* ---- Carnet ---- */
+/* Barre des journées : reste en haut pendant la lecture. */
+.day-strip{
+  position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;
+  margin:0 calc(-1 * var(--pad)) 14px;padding:6px 8px;background:var(--paper);border-bottom:1px solid var(--line);
+}
+.day-strip[hidden]{display:none}
+.ds-days{position:relative;flex:1;display:flex;gap:6px;overflow-x:auto;padding:5px 3px;scrollbar-width:none}
+.ds-days::-webkit-scrollbar{display:none}
+.ds-day,.ds-arrow{flex:none;display:grid;place-items:center;min-width:44px;min-height:44px;border:0;background:none;color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.ds-day{position:relative;background:var(--day);border-radius:var(--r)}
+.ds-day.ahead{background:color-mix(in srgb,var(--day) 40%,var(--paper));color:var(--ink2);font-weight:600}
+.ds-day[aria-current]{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.ds-day.unseen::after{content:"";position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid var(--paper)}
+.j-new{display:inline-block;margin-left:6px;padding:1px 8px 2px;background:var(--ink);color:#fff;border-radius:var(--r);font-size:14px;vertical-align:middle}
 .journal-entry{padding:0 0 34px;scroll-margin-top:8px}
+.day-strip:not([hidden])~#journalList .journal-entry{scroll-margin-top:72px}
 .journal-entry+.journal-entry{border-top:1px solid var(--line);padding-top:26px}
 .j-title{font-size:30px;line-height:1.3;margin-left:8px}
 .j-title span{

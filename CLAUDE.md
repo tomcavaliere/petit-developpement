@@ -30,7 +30,7 @@ que lisent la carte, la bande, les étapes, le carnet et les dépenses.
 - **Auto-hébergés** : Leaflet 1.9.4 (`vendor/leaflet/`), police National Park (`fonts/`), icônes Phosphor (`js/app/icons.js`, `icon(nom)`). Aucun CDN hors Firebase.
 - **Backend facultatif** : Firebase RTDB, configuré dans `js/data/trip-config.js`. Lecture publique sauf `expenses`, `activity`, `visitorProfiles`. Écriture : auth uniquement partout.
 - **Deploy** : GitHub Pages → `https://tomcavaliere.github.io/petit-developpement/` (sous-chemin `/petit-developpement/`).
-- **PWA** : service worker `sw.js` (cache `ev1-v49`), `manifest.json`, icônes PNG rendues depuis `icons/icon.svg`. `icons/favicon.svg` (sans les dents) sert à l'onglet du navigateur.
+- **PWA** : service worker `sw.js` (cache `ev1-v50`), `manifest.json`, icônes PNG rendues depuis `icons/icon.svg`. `icons/favicon.svg` (sans les dents) sert à l'onglet du navigateur.
 - **Tests** : Vitest (`npm test`, Node pur) et Playwright + axe-core (`npm run test:e2e`).
 - **Lint/CI** : ESLint 9 flat config + GitHub Actions (`.github/workflows/ci.yml`) : job `test` et job `e2e` sur chaque push/PR.
 
@@ -70,7 +70,7 @@ scripts/                    serve.mjs
 docs/                       rgpd.md, media/ (captures), superpowers/ (specs et plans historiques)
 ```
 
-Total : 399 tests Vitest (19 fichiers) + 29 tests E2E Playwright (4 fichiers).
+Total : 403 tests Vitest (19 fichiers) + 33 tests E2E Playwright (4 fichiers).
 
 ## Architecture JS — séparation stricte des responsabilités
 
@@ -211,6 +211,11 @@ Mini event-bus : `Events.on(name, fn)`, `Events.off(name, fn)`, `Events.emit(nam
 - **Hors-ligne** : state dans `localStorage` + `offlineQueue`. `tryWrite` met en file commentaires, likes/réponses, dépenses ; le journal passe par `queueWrite`. Position (`updatePosition`), étapes et GPX écrivent directement (file mémoire du SDK seulement). Photos/vidéos indisponibles hors-ligne.
 - **Service worker** : chemins PRECACHE **relatifs** (`'./js/…'`) — le site est sous `/petit-developpement/`, un chemin absolu vise la racine du domaine (404) et `cache.addAll` échoue : le SW ne s'installerait pas (gardé par `tests/static/sw-precache.test.js`). App shell (HTML, JS) → network-first ; CSS, images, vendor → cache-first. Firebase / open-meteo / Overpass → jamais mis en cache. **Bumper `CACHE`** à chaque changement d'asset précaché ; tout script ajouté à `index.html` doit être ajouté à `PRECACHE`.
 - **Admin** : déconnexion auto après 3 min d'inactivité (carnet partagé seulement).
+
+## Barre des journées et nouveautés (`js/features/journal-nav.js`)
+
+- La barre collée en haut du carnet saute à une journée (`goJournalDay`, qui affiche au besoin les journées masquées). Les journées à venir (`!d.ridden`) y sont pâlies et inactives. Carnet ouvert, un clic sur un segment de la bande y mène aussi.
+- « Nouveau » : lecteurs seulement (`!isAdmin && hasReaders()`). Une journée est vue après 2 s à l'écran. À la première visite, rien n'est nouveau. `ev1-journal-seen` n'est écrit que pour le carnet partagé (l'exemple reste en mémoire).
 
 ## Carnet partagé (facultatif)
 

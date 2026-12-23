@@ -46,7 +46,7 @@ traitements suivants et doit les décrire dans sa page de confidentialité.
 | Dépenses | Auteurs | Montant, catégorie, payeur | Auteurs, Firebase |
 
 Clés `localStorage` propres au carnet : `ev1-visitor-auth`, `ev1-visitor-name`,
-`ev1_visitor_id`, `ev1-current-cache`, `ev1-stages-cache`, `ev1-journals-cache`, `ev1-cmts-*`,
+`ev1_visitor_id`, `ev1-journal-seen` (journées déjà lues, reste sur l'appareil), `ev1-current-cache`, `ev1-stages-cache`, `ev1-journals-cache`, `ev1-cmts-*`,
 `ev1-expenses-cache`, `offlineQueue`.
 
 ## Règles pour les évolutions
