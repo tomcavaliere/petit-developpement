@@ -126,7 +126,7 @@ Les encres de journée tournent dans cet ordre.
 
 Sur téléphone : en-tête, contenu défilant, onglets en bas. L'onglet Étapes empile une carte réduite, la bande, la phrase du voyage et la liste ; l'onglet Carte agrandit la carte au-dessus de la bande. De 640 à 1023 px, le texte se limite à 640 px de large.
 
-À partir de 1024 px, un panneau de 460 à 560 px occupe la gauche, la carte reste visible à droite et la bande traverse tout le bas ; l'onglet Carte disparaît. Marges de 18 px, 28 px sur grand écran.
+À partir de 1024 px, un panneau occupe 45 % de la largeur à gauche, la carte les 55 % restants à droite et la bande traverse tout le bas ; l'onglet Carte disparaît. Marges de 18 px, 28 px sur grand écran.
 
 **The Flat Country Rule.** Toute vue doit être aussi juste sans altitude : la bande devient un trait de 26 px, les colonnes de montée disparaissent.
 

@@ -28,7 +28,7 @@ vit dans un module pur de `js/core/` à **double export** :
 Les modules DOM/I/O n'y délèguent que par des wrappers d'une ligne
 (`function escAttr(s){ return Utils.escAttr(s); }`) : aucune copie de logique.
 
-## Fichiers Vitest (403 tests)
+## Fichiers Vitest (404 tests)
 
 | Fichier | Tests | Couvre |
 |---|---|---|
@@ -57,7 +57,7 @@ Les tests de dates construisent leurs horloges en heure **locale**
 (vérifié avec `TZ` = America/Los_Angeles, UTC, Europe/Paris, Pacific/Auckland,
 Pacific/Kiritimati).
 
-## E2E (33 tests)
+## E2E (35 tests)
 
 `playwright.config.js` démarre `scripts/serve.mjs`, qui sert le dépôt sous
 `/petit-developpement/` comme GitHub Pages : le service worker tourne avec les chemins de prod.

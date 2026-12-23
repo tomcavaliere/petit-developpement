@@ -989,3 +989,11 @@ describe('getPhotoPath', () => {
     expect(getPhotoPath({ url: 'https://x.com', path: 99, ts: 1234 })).toBe('');
   });
 });
+
+describe('clampPanel', () => {
+  it('borne la largeur du bandeau sans écraser la carte', () => {
+    expect(utils.clampPanel(648.4, 1440)).toBe(648);
+    expect(utils.clampPanel(100, 1440)).toBe(360);
+    expect(utils.clampPanel(1400, 1440)).toBe(1020);
+  });
+});

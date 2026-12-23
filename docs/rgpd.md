@@ -28,7 +28,8 @@ les délais anti-spam (`ev1-*-last-*`) sont écrits dans le `localStorage`.
 (Royaume-Uni, adéquation). Appelés seulement à la demande de l'utilisateur : Open-Meteo,
 Overpass API, OpenCampingMap.
 
-**Stockage local** : aucun cookie, aucune mesure d'audience. La base IndexedDB et les clés
+**Stockage local** : aucun cookie, aucune mesure d'audience. `bt-panel` garde la largeur choisie
+pour le bandeau (tous les modes). La base IndexedDB et les clés
 `localStorage` sont listées dans `confidentialite.html` ; toutes sont strictement nécessaires
 (exemptées de consentement, délibération CNIL n° 2020-091).
 

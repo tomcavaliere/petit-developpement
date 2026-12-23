@@ -30,7 +30,7 @@ que lisent la carte, la bande, les étapes, le carnet et les dépenses.
 - **Auto-hébergés** : Leaflet 1.9.4 (`vendor/leaflet/`), police National Park (`fonts/`), icônes Phosphor (`js/app/icons.js`, `icon(nom)`). Aucun CDN hors Firebase.
 - **Backend facultatif** : Firebase RTDB, configuré dans `js/data/trip-config.js`. Lecture publique sauf `expenses`, `activity`, `visitorProfiles`. Écriture : auth uniquement partout.
 - **Deploy** : GitHub Pages → `https://tomcavaliere.github.io/petit-developpement/` (sous-chemin `/petit-developpement/`).
-- **PWA** : service worker `sw.js` (cache `ev1-v50`), `manifest.json`, icônes PNG rendues depuis `icons/icon.svg`. `icons/favicon.svg` (sans les dents) sert à l'onglet du navigateur.
+- **PWA** : service worker `sw.js` (cache `ev1-v55`), `manifest.json`, icônes PNG rendues depuis `icons/icon.svg`. `icons/favicon.svg` (sans les dents) sert à l'onglet du navigateur.
 - **Tests** : Vitest (`npm test`, Node pur) et Playwright + axe-core (`npm run test:e2e`).
 - **Lint/CI** : ESLint 9 flat config + GitHub Actions (`.github/workflows/ci.yml`) : job `test` et job `e2e` sur chaque push/PR.
 
@@ -70,7 +70,7 @@ scripts/                    serve.mjs
 docs/                       rgpd.md, media/ (captures), superpowers/ (specs et plans historiques)
 ```
 
-Total : 403 tests Vitest (19 fichiers) + 33 tests E2E Playwright (4 fichiers).
+Total : 404 tests Vitest (19 fichiers) + 35 tests E2E Playwright (4 fichiers).
 
 ## Architecture JS — séparation stricte des responsabilités
 
@@ -216,6 +216,10 @@ Mini event-bus : `Events.on(name, fn)`, `Events.off(name, fn)`, `Events.emit(nam
 
 - La barre collée en haut du carnet saute à une journée (`goJournalDay`, qui affiche au besoin les journées masquées). Les journées à venir (`!d.ridden`) y sont pâlies et inactives. Carnet ouvert, un clic sur un segment de la bande y mène aussi.
 - « Nouveau » : lecteurs seulement (`!isAdmin && hasReaders()`). Une journée est vue après 2 s à l'écran. À la première visite, rien n'est nouveau. `ev1-journal-seen` n'est écrit que pour le carnet partagé (l'exemple reste en mémoire).
+
+## Bandeau redimensionnable (`js/features/splitter.js`)
+
+Grand écran : `--panel` (colonne de gauche) suit la poignée ; la part choisie est gardée dans `bt-panel`, bornée par `Utils.clampPanel`.
 
 ## Carnet partagé (facultatif)
 

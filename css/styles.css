@@ -194,6 +194,8 @@ textarea{resize:vertical;line-height:1.5}
 .page-title{font-size:32px;margin:8px 0 16px}
 #page-journal .page-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
+.splitter{display:none}
+
 /* ---- Carte ---- */
 #map{position:absolute;inset:0;background:#E2E3E3;font:inherit;isolation:isolate}
 .map-gpx{display:none}
@@ -489,12 +491,24 @@ textarea{resize:vertical;line-height:1.5}
       "tabs map" auto
       "content map" minmax(0,1fr)
       "legal map" auto
-      "ribbon ribbon" auto / clamp(460px,38vw,560px) minmax(0,1fr);
+      "ribbon ribbon" auto / var(--panel,45%) minmax(0,1fr);
   }
   .content{display:contents!important}
   .page{grid-area:content;overflow-y:auto}
-  #page-map{display:block!important;grid-area:map;height:auto!important;overflow:hidden}
-  .ribbon{display:block;grid-area:ribbon;border-top:1px solid var(--line)}
+  /* Poignée à cheval sur la bordure du bandeau et de la carte. */
+  .splitter:not([hidden]){
+    display:block;grid-area:map;justify-self:start;position:relative;z-index:calc(var(--z-map-ui) + 1);
+    width:18px;margin-left:-8px;cursor:col-resize;touch-action:none;
+  }
+  .splitter::after{
+    content:"";position:absolute;left:3px;top:50%;width:12px;height:48px;margin-top:-24px;box-sizing:border-box;
+    background:var(--paper);border:3px solid var(--ink);border-radius:6px;
+  }
+  .splitter:hover::after,.splitter:focus-visible::after{background:var(--jaune)}
+  body.resizing{cursor:col-resize;user-select:none;-webkit-user-select:none}
+  [data-mode=home] .splitter{display:none!important}
+  #page-map{display:block!important;grid-area:map;height:auto!important;overflow:hidden;border-left:3px solid var(--ink)}
+  .ribbon{display:block;grid-area:ribbon;border-top:3px solid var(--ink)}
   .head{padding-top:14px}
   .head-trip,.head-gpx{display:none!important}
   .head .logo{margin-right:auto}

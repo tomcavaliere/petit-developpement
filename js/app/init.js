@@ -82,6 +82,7 @@ function _startTrip(){
   refreshDays();
   updateTripStatus();
   initRibbon();
+  initSplitter();
   switchTab(defaultTab());
   Events.emit('state:stages-changed');
   // Carnet partagé : le gate précède tout (l'admin le lève via admin:toggled).

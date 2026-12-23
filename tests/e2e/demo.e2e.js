@@ -296,3 +296,38 @@ test.describe('journal day strip', () => {
     expect(await page.evaluate(() => localStorage.getItem('ev1-journal-seen'))).toBeNull();
   });
 });
+
+test.describe('panel width', () => {
+  test.use({ serviceWorkers: 'block', viewport: { width: 1280, height: 800 } });
+
+  test('is dragged or set from the keyboard, and remembered', async ({ page }) => {
+    await stubThirdParties(page);
+    await page.goto(DEMO_URL);
+    const bar = page.getByRole('separator', { name: /Largeur/ });
+    const width = () => page.locator('#page-map').evaluate((el) => Math.round(el.getBoundingClientRect().left));
+    expect(await width()).toBe(576);
+
+    const box = await bar.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(700, 400, { steps: 5 });
+    await page.mouse.up();
+    expect(await width()).toBe(700);
+
+    await page.reload();
+    await expect.poll(width).toBe(700);
+    await bar.press('ArrowLeft');
+    expect(await width()).toBe(676);
+    await bar.press('End');
+    expect(await width()).toBe(860);
+    await bar.dblclick();
+    expect(await width()).toBe(576);
+  });
+
+  test('has no handle on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 780 });
+    await stubThirdParties(page);
+    await page.goto(DEMO_URL);
+    await expect(page.locator('#splitter')).toBeHidden();
+  });
+});

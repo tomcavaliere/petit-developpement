@@ -423,7 +423,18 @@
       .reverse();
   }
 
+  /**
+   * Largeur du bandeau sur grand écran : au moins 360 px, et la carte garde 420 px.
+   * @param {number} px largeur demandée
+   * @param {number} total largeur de la fenêtre
+   * @returns {number}
+   */
+  function clampPanel(px, total) {
+    return Math.round(Math.max(360, Math.min(px, total - 420)));
+  }
+
   var api = {
+    clampPanel: clampPanel,
     escAttr: escAttr,
     escHtml: escHtml,
     formatTime: formatTime,

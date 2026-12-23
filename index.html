@@ -67,6 +67,7 @@
 <script defer src="js/features/weather.js"></script>
 <script defer src="js/features/journal.js"></script>
 <script defer src="js/features/journal-nav.js"></script>
+<script defer src="js/features/splitter.js"></script>
 <script defer src="js/features/settings.js"></script>
 <script defer src="js/features/home.js"></script>
 <script defer src="js/app/init.js"></script>
@@ -92,6 +93,8 @@
   </div>
   <div id="syncPopover" role="status"></div>
 </header>
+
+<div class="splitter" id="splitter" role="separator" aria-orientation="vertical" aria-label="Largeur du bandeau et de la carte" aria-valuemin="0" aria-valuemax="100" tabindex="0" hidden></div>
 
 <nav class="tabs" aria-label="Sections du voyage">
   <button class="tab" data-page="map" id="tabMap" data-action="switchTab" data-arg="map"><svg class="ic" aria-hidden="true"><use href="#i-map"></use></svg><span>Carte</span></button>
